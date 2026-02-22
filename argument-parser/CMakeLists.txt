@@ -7,7 +7,7 @@ endif()
 
 project ("argument-parser")
 
-add_executable (argument-parser "src/main.cpp")
+add_library (argument-parser "src/main.cpp")
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)
   set_property(TARGET argument-parser PROPERTY CXX_STANDARD 20)

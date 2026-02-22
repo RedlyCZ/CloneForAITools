@@ -9,6 +9,8 @@ project ("example-program")
 
 add_executable (example-program "src/main.cpp")
 
+target_link_libraries (example-program PRIVATE argument-parser)
+
 if (CMAKE_VERSION VERSION_GREATER 3.12)
   set_property(TARGET example-program PROPERTY CXX_STANDARD 20)
 endif()

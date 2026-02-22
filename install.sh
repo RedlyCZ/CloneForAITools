@@ -10,6 +10,7 @@ cmake --preset linux-debug
 if [ $? -ne 0 ]; then
 	echo "Configuration failed"
 	exit 1
+fi
 echo ""
 
 # 3. Build project
@@ -19,6 +20,7 @@ cmake --build --preset linux-debug
 if [ $? -ne 0 ]; then
 	echo "Build failed"
 	exit 1
+fi
 echo ""
 
 echo "Installation successfull"

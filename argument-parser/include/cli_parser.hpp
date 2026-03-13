@@ -22,7 +22,7 @@ public:
 		return ref;
 	}
 
-	FlagOption& add_flag(const std::string& basename);
+	Flag& add_flag(const std::string& basename);
 
 	void add_allias(const std::string& allias, const std::string& basename);
 

@@ -4,10 +4,11 @@
 
 CLIParser::CLIParser(std::ostream& stream) : stream_(stream) {}
 
-FlagOption& CLIParser::add_flag(const std::string& basename) {
+Flag& CLIParser::add_flag(const std::string& basename) {
+	// NOTE : NECESSARY FOR CODE TO COMPILE
 	allias_table_[basename] = basename;
-	auto option = std::make_unique<FlagOption>(basename);
-	FlagOption& ref = *option;
+	auto option = std::make_unique<Flag>(basename);
+	Flag& ref = *option;
 	cache_[basename] = std::move(option);
 	return ref;
 }
@@ -16,14 +17,6 @@ void CLIParser::add_allias(const std::string& allias, const std::string& basenam
 
 CLIRequester CLIParser::parse(const std::vector<std::string>& args) {
 	CLIRequester req;
-	req.add_flag("-i");
-	req.add_plain_arg("-some plain arg 1");
-	req.add_plain_arg("-another plain arg 2");
-
-	req.add_option_value("-f", std::string("file-name.txt"));
-	req.add_option_value("-i", 28);
-	req.add_option_value("-b", false);
-
 	return req;
 }
 

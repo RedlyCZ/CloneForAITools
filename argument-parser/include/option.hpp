@@ -9,12 +9,14 @@
 class AbstractOption {
 public:
     virtual ~AbstractOption() = default;
+    
+    virtual bool validate(const std::string& value) = 0;
 };
 
 template<typename T>
 class OptionBuilder : public AbstractOption {
 public:
-    OptionBuilder(const std::string& basename) {};
+    OptionBuilder(const std::string& basename) : basename_(basename), min_argc_(1), max_argc_(1), mandatory_(false) {};
 
     T& mandatory() { return static_cast<T&>(*this); }
 
@@ -22,18 +24,19 @@ public:
 
     T& set_argc(int argc) { return static_cast<T&>(*this); }
 
+    T& set_help_message(const std::string& message) { return static_cast<T&>(*this); }
+
 protected:
     std::string basename_;
     int min_argc_, max_argc_;
     bool mandatory_;
+    std::string help_message_;
 };
 
 template<typename T>
 class Option : public OptionBuilder<Option<T>> {
 public:
     using OptionBuilder<Option<T>>::OptionBuilder;
-private:
-    T value_;
 };
 
 template<>
@@ -45,8 +48,10 @@ public:
 
     Option<int>& set_max_value(int val) { return *this; };
 
+    bool validate(const std::string& value) override { return true; };
+
 private:
-    int min_val_ = INT_MIN, max_val_ = INT_MAX, value_ = 0;
+    int min_val_ = INT_MIN, max_val_ = INT_MAX;
 };
 
 template<>
@@ -55,18 +60,35 @@ public:
     using OptionBuilder<Option<std::string>>::OptionBuilder;
 
     Option<std::string>& set_enum_values(const std::set<std::string>& enums) { return *this; };
+
+    bool validate(const std::string& value) override { return true; };
+
 private:
     std::set<std::string> enum_values_;
 };
 
-class FlagOption : public AbstractOption {
+template<>
+class Option<bool> : public OptionBuilder<Option<bool>> {
 public:
-    FlagOption(const std::string& basename) : basename_(basename), mandatory_(false) {}
+    using OptionBuilder<Option<bool>>::OptionBuilder;
 
-    FlagOption& mandatory();
+    bool validate(const std::string& value) override { return true; };
+};
+
+class Flag : public AbstractOption {
+public:
+    Flag(const std::string& basename) : basename_(basename), mandatory_(false) {}
+
+    Flag& mandatory() { return *this; }
+
+    Flag& set_help_message(const std::string& message) { return *this; }
+    
+    bool validate(const std::string& value) override { return true; };
+
 private:
     std::string basename_;
     bool mandatory_;
+    std::string help_message_;
 };
 
 class AbstractOptionValue {

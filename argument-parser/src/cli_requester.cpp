@@ -3,10 +3,13 @@
 
 CLIRequester::CLIRequester() {};
 
-bool CLIRequester::get_flag(const std::string& name) const { return flags_.find(name) != flags_.end(); }
+bool CLIRequester::get_flag(const std::string& name) const { return true; }
 
-const std::string& CLIRequester::get_plain_arg(int index) const { return plain_args_.at(index); }
+const std::string& CLIRequester::get_plain_arg(int index) const {
+	static const std::string s = "";
+	return s;
+}
 
-void CLIRequester::add_flag(const std::string& name) { flags_.insert(name); }
+void CLIRequester::add_flag(const std::string& name) { return; }
 
-void CLIRequester::add_plain_arg(const std::string& arg) { plain_args_.push_back(arg); }
+void CLIRequester::add_plain_arg(const std::string& arg) { return; }

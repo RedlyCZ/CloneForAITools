@@ -6,21 +6,21 @@ CLIParser::CLIParser(std::ostream& stream) : stream_(stream) {}
 
 Flag& CLIParser::add_flag(const std::string& basename) {
 	// NOTE : NECESSARY FOR CODE TO COMPILE
-	allias_table_[basename] = basename;
+	alias_table_[basename] = basename;
 	auto option = std::make_unique<Flag>(basename);
 	Flag& ref = *option;
 	cache_[basename] = std::move(option);
 	return ref;
 }
 
-void CLIParser::add_allias(const std::string& allias, const std::string& basename) {}
+void CLIParser::add_alias(const std::string& alias, const std::string& basename) {}
 
 CLIRequester CLIParser::parse(const std::vector<std::string>& args) {
 	CLIRequester req;
 	return req;
 }
 
-void CLIParser::remove_allias(const std::string& allias) {}
+void CLIParser::remove_alias(const std::string& alias) {}
 
 void CLIParser::remove_option(const std::string& basename) {}
 

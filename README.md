@@ -15,24 +15,24 @@ načtené hodnoty jednotlivých options.
 Po instanciaci *CLIParseru* lze přidat option metodou
 `.add_option<typ optionu>(jméno);`
 
-Tečkovou notací pak lze optionu přidat chtěné vlastnosti, například:
-`.add_option<int>("--repetitions").set_argc(1).set_min_value(1).set_max_value(10).mandatory();`
+Tečkovou notací pak lze optionu přidat chtěné vlastnosti, například:  
+`.add_option<int>("--repetitions").set_argc(1).set_min_value(1).set_max_value(10).mandatory();`  
 kde vzniklý **povinný** option **--repetitions** přijímá **jeden** argument typu **integer** s **minimální hodnotou 1** a **maximální hodnotou 10**.
 Tyto podmínky by pak byly kontrolovány při validaci command line.
 
-Obdobně je zadávána i *help message* náležející k danému optionu:
-`.add_flag("-r").set_help_message("Deletes folder recursively (containing their inputs)");`
+Obdobně je zadávána i *help message* náležející k danému optionu:  
+`.add_flag("-r").set_help_message("Deletes folder recursively (containing their inputs)");`  
 K vyvolání všech help messages pak slouží metoda `.get_help()`
 
-Pro nastavení aliasu pak:
-`.add_alias(nový alias, původní jméno)`
+Pro nastavení aliasu pak:  
+`.add_alias(nový alias, původní jméno)`  
 
 ### Extrakce hodnot z *CLIRequesteru*
-Konkrétní CLIRequester je získán z CLIParseru po vložení argumentů příkazové řádky:
-`CLIRequester req = parser.parse(args);`
+Konkrétní CLIRequester je získán z CLIParseru po vložení argumentů příkazové řádky:  
+`CLIRequester req = parser.parse(args);`  
 
-Konkrétní argumenty optionu jsou pak vydány **vždy** jako *std::vector hodnot příslušného typu*:
-`vector<int> ports = req.get_option_values<int>("--port");`
+Konkrétní argumenty optionu jsou pak vydány **vždy** jako *std::vector hodnot příslušného typu*:  
+`vector<int> ports = req.get_option_values<int>("--port");`  
 
 ## Jednoduchý příklad
 ```

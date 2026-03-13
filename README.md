@@ -1,6 +1,6 @@
 # CLIParser
 
-Projekt vytvořený v rámci NPRG043 Richardem Prčkem a Markem Pučejdlem.
+Projekt vytvořený v rámci NPRG043 Richardom Prčekom a Markem Pučejdlem.
 
 Knihovna sloužící k parsování command line, C++.
 

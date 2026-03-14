@@ -13,16 +13,40 @@
 class CLIParser;
 class AbstractOptionValue;
 
+/**
+ * @brief Class which enables programmer to access user set argument of options on command line
+ * 
+ */
 class CLIRequester {
 public:
+	/**
+	 * @brief gives users all arguments of specific option
+	 * 
+	 * @tparam type of the arguments
+	 * @param name basename of the option
+	 * @return const std::vector<T>&  - vector containing all the arguments of the option (can be 1 element long)
+	 */
 	template<typename T> const std::vector<T>& get_option_values(const std::string& name) const {
 		// NOTE : NECESSARY FOR CODE TO COMPILE	
 		static const std::vector<T> v;
 		return v;
 	}
 
+	/**
+	 * @brief tells programmer whether user has set flag on command line input
+	 * 
+	 * @param name basename of the flag
+	 * @return true if flag is set
+	 * @return false otherwise
+	 */
 	bool get_flag(const std::string& name) const;
 
+	/**
+	 * @brief Returns one plain argument from command line
+	 * 
+	 * @param index index of the argument ordered as user did on command line
+	 * @return const std::string& 
+	 */
 	const std::string& get_plain_arg(int index) const;
 
 private:

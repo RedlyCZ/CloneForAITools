@@ -49,18 +49,56 @@ public:
 	 */
 	void add_alias(const std::string& alias, const std::string& basename);
 
+	/**
+	 * @brief removes an alias from its corresponding base name
+	 * 
+	 * @param alias alias you want to remove
+	 */
 	void remove_alias(const std::string& alias);
 
+	/**
+	 * @brief removes whole option and its aliases
+	 * 
+	 * @param basename the basename set to the option on creation
+	 */
 	void remove_option(const std::string& basename);
 
+	/**
+	 * @brief removes whole flag and its aliases
+	 * 
+	 * @param basename basename set to the flag on creation
+	 */
 	void remove_flag(const std::string& basename);
 
+	/**
+	 * @brief prints all the generated help messages and the user set help messages to all set options
+	 * has to be invoked manually by programmer
+	 * 
+	 */
 	void get_help();
 
+	/**
+	 * @brief Set the plain arg delimeter; after which all arguments are plain
+	 * 
+	 * @param delimeter string which will serve as delimeter
+	 */
 	void set_plain_arg_delimeter(const std::string& delimeter);
 
-	bool validate();
+	/**
+	 * @brief validates all the requirements previously set for the options
+	 * 
+	 * @param args command line arguments
+	 * @return true if all option requirements are valid
+	 * @return false otherwise
+	 */
+	bool validate(const std::vector<std::string>& args);
 
+	/**
+	 * @brief gives programmers CLIRequester object from which they can get option arguments
+	 * 
+	 * @param args command line argument
+	 * @return CLIRequester 
+	 */
 	CLIRequester parse(const std::vector<std::string>& args);
 
 private:

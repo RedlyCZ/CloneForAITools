@@ -30,4 +30,4 @@ void CLIParser::get_help() {}
 
 void CLIParser::set_plain_arg_delimeter(const std::string& delimeter) {}
 
-bool CLIParser::validate() { return true; };
+bool CLIParser::validate(const std::vector<std::string>& args) { return true; };

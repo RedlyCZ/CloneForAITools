@@ -1,0 +1,4 @@
+ .nprg043/REVIEW.md     |  113 ++++++++++++++++++++++++++++++++++++++++
+ numactl/CMakeLists.txt |    8 ++
+ numactl/numactl.cpp    |  138 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 259 insertions(+)

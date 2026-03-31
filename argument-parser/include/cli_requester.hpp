@@ -42,12 +42,11 @@ public:
 	bool get_flag(const std::string& name) const;
 
 	/**
-	 * @brief Returns one plain argument from command line
+	 * @brief Returns vector of plain arguments from command line
 	 * 
-	 * @param index index of the argument ordered as user did on command line
-	 * @return const std::string& 
+	 * @return std::vector<std::string>
 	 */
-	const std::string& get_plain_arg(int index) const;
+	std::vector<std::string> get_plain_args() const;
 
 private:
 	friend class CLIParser;

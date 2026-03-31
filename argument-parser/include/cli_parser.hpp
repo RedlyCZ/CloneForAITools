@@ -50,27 +50,6 @@ public:
 	void add_alias(const std::string& alias, const std::string& basename);
 
 	/**
-	 * @brief removes an alias from its corresponding base name
-	 * 
-	 * @param alias alias you want to remove
-	 */
-	void remove_alias(const std::string& alias);
-
-	/**
-	 * @brief removes whole option and its aliases
-	 * 
-	 * @param basename the basename set to the option on creation
-	 */
-	void remove_option(const std::string& basename);
-
-	/**
-	 * @brief removes whole flag and its aliases
-	 * 
-	 * @param basename basename set to the flag on creation
-	 */
-	void remove_flag(const std::string& basename);
-
-	/**
 	 * @brief prints all the generated help messages and the user set help messages to all set options
 	 * has to be invoked manually by programmer
 	 * 

@@ -47,10 +47,6 @@ int main(int argc, char* argv[])
 
     parser.set_plain_arg_delimiter("--");
 
-    auto a = parser.add_option<std::string>("a").build();
-
-    
-
     CLIRequester req = parser.parse(args);
     req.get_option_value(output);
 

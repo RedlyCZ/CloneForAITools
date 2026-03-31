@@ -16,6 +16,14 @@ public:
 	virtual ~AbstractOption() = default;
 
 protected:
+	std::string basename_;
+	bool mandatory_;
+	std::string help_message_;
+
+	std::set<std::string> aliases_;
+
+	AbstractOption(const std::string& basename) : basename_(basename), mandatory_(false) {}
+
 	virtual void process(const std::string& arg) = 0;
 };
 
@@ -24,7 +32,7 @@ template<typename T> class Option;
 template<typename T>
 class OptionBase : public AbstractOption {
 public:
-	OptionBase(const std::string& name)	: basename_(name), min_argc_(1), max_argc_(1), mandatory_(false) {}
+	OptionBase(const std::string& basename) : AbstractOption(basename) {}
 	
 	Option<T>& mandatory() { return static_cast<Option<T>&>(*this); }
 
@@ -47,12 +55,7 @@ protected:
 	friend class CLIParser;
 	friend class CLIRequester;
 
-	std::string basename_;
 	int min_argc_, max_argc_;
-	bool mandatory_;
-	std::string help_message_;
-	
-	std::set<std::string> aliases_;
 
 	std::function<T(const std::string&)> parse_func_;
 	std::function<bool(const T&)> validation_func_;
@@ -99,7 +102,7 @@ private:
 
 class Flag final : public AbstractOption {
 public:
-	Flag(const std::string& basename) : basename_(basename), mandatory_(false) {}
+	Flag(const std::string& basename) : AbstractOption(basename) {}
 
 	Flag& mandatory() { return *this; }
 
@@ -108,11 +111,6 @@ public:
 	Flag& set_help_message(const std::string& message) { return *this; }
 
 private:
-	std::string basename_;
-	bool mandatory_;
-	std::string help_message_;
-
-	std::set<std::string> alliases_;
 	bool set_;
 
 	virtual void process(const std::string& arg) override {};

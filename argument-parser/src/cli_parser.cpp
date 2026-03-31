@@ -2,7 +2,7 @@
 #include "../include/cli_requester.hpp"
 #include "../include/option.hpp"
 
-CLIParser::CLIParser(std::ostream& stream) : stream_(stream) {}
+CLIParser::CLIParser() {}
 
 Flag& CLIParser::add_flag(const std::string& basename) {
 	// NOTE : NECESSARY FOR CODE TO COMPILE

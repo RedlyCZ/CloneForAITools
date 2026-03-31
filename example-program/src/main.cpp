@@ -9,40 +9,41 @@ int main(int argc, char* argv[])
 {
     std::vector<std::string> args(argv + 1, argv + argc);
 
-    CLIParser parser(std::cout);
+    CLIParser parser;
 
     //Setting string option
-    parser.add_option<std::string>("--format")
+    auto format = parser.add_option<std::string>("--format")
+        .set_allias("-f")
         .set_argc(1)
-        .set_help_message("Specify output format, possibly overriding the format specified in the environment variable TIME.");
-    parser.add_alias("-f", "--format");
+        .set_help_message("Specify output format, possibly overriding the format specified in the environment variable TIME.")
+        .build();
 
     //making a flag
-    parser.add_flag("--portability")
+    auto portability = parser.add_flag("--portability")
+        .set_allias("-p")
         .set_help_message("Use the portable output format.");
-    parser.add_alias("-p", "--portability");
 
-    parser.add_option<std::string>("--output")
+    auto output = parser.add_option<std::string>("--output")
+        .set_allias("-o")
         .set_argc(1)
-        .set_help_message("Do not send the results to stderr, but overwrite the specified file.");
-    parser.add_alias("-o", "--output");
+        .set_help_message("Do not send the results to stderr, but overwrite the specified file.")
+        .build();
 
-    parser.add_flag("--append")
+    auto append = parser.add_flag("--append")
+        .set_allias("-a")
         .set_help_message("(Used together with -o.) Do not overwrite but append.");
-    parser.add_alias("-a", "--append");
 
-    parser.add_flag("--verbose")
+    auto verbose = parser.add_flag("--verbose")
+        .set_allias("-v")
         .set_help_message("Give very verbose output about all the program knows about.");
-    parser.add_alias("-v", "--verbose");
 
     // GNU Standard Options
-    parser.add_flag("--help")
+    auto help = parser.add_flag("--help")
         .set_help_message("Print a usage message on standard output and exit successfully.");
 
-    parser.add_flag("--version")
+    auto version = parser.add_flag("--version")
+        .set_allias("-V")
         .set_help_message("Print version information on standard output, then exit successfully.");
-    parser.add_alias("-V", "--version");
-
 
     parser.set_plain_arg_delimiter("--");
 
@@ -56,43 +57,39 @@ int main(int argc, char* argv[])
     CLIRequester req = parser.parse(args);
 
     //you have to manually invoke help call
-    if (req.get_flag("--help")) {
+    if (req.is_flag_set(help)) {
         parser.get_help();
         return 0;
     }
 
-    if (req.get_flag("--version")) {
+    if (req.is_flag_set(version)) {
         std::cout << "time (mock version) 1.0\n";
         return 0;
     }
 
 
-    if (req.get_flag("--verbose")) {
+    if (req.is_flag_set(verbose)) {
         std::cout << "[Info] Verbose mode is activated.\n";
     }
 
-    if (req.get_flag("--portability")) {
+    if (req.is_flag_set(portability)){
         std::cout << "[Info] Using the portable output format (-p).\n";
     }
 
     // Accessing typed option values
-    auto formats = req.get_option_values<std::string>("--format");
-    if (!formats.empty()) {
-        std::cout << "[Config] Custom output format: " << formats[0] << "\n";
+    std::cout << "[Config] Custom output format: " << req.get_option_value(format) << "\n";
+
+
+    std::cout << "[Config] Output will be redirected to file: " << req.get_option_value(output) << "\n";
+
+    if (req.is_flag_set(append)) {
+        std::cout << "[Config] File mode: APPEND\n";
+    }
+    else {
+        std::cout << "[Config] File mode: OVERWRITE\n";
     }
 
-    auto outputs = req.get_option_values<std::string>("--output");
-    if (!outputs.empty()) {
-        std::cout << "[Config] Output will be redirected to file: " << outputs[0] << "\n";
-        if (req.get_flag("--append")) {
-            std::cout << "[Config] File mode: APPEND\n";
-        }
-        else {
-            std::cout << "[Config] File mode: OVERWRITE\n";
-        }
-    }
-
-    //accessing command as first plain argument
+    //accessing command as first plain arguments
     const std::vector<std::string> plain_args = req.get_plain_args();
     const std::string& cmd = plain_args[0];
     if (!cmd.empty()) {

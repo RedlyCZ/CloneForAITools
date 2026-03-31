@@ -25,6 +25,8 @@ public:
 
     T& mandatory() { return static_cast<T&>(*this); }
 
+    T& set_allias(const std::string& allias) { return static_cast<T&>(*this); }
+
     T& set_argc(int min, int max) { return static_cast<T&>(*this); }
 
     T& set_argc(int argc) { return static_cast<T&>(*this); }
@@ -38,6 +40,8 @@ protected:
     int min_argc_, max_argc_;
     bool mandatory_;
     std::string help_message_;
+
+    std::set<std::string> alliases_;
 };
 
 template<typename T>
@@ -114,6 +118,8 @@ class Flag : public AbstractOption {
 public:
     Flag(const std::string& basename) : basename_(basename), mandatory_(false) {}
 
+    Flag& set_allias(const std::string& allias) { return *this; }
+
     Flag& mandatory() { return *this; }
 
     Flag& set_help_message(const std::string& message) { return *this; }
@@ -122,6 +128,8 @@ private:
     std::string basename_;
     bool mandatory_;
     std::string help_message_;
+
+    std::set<std::string> alliases_;
 
     virtual void process(const std::string& arg, AbstractOptionValue* option_value) const override {};
 };

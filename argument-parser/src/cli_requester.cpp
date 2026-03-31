@@ -3,7 +3,7 @@
 
 CLIRequester::CLIRequester() {};
 
-bool CLIRequester::get_flag(const std::string& name) const { return true; }
+bool CLIRequester::is_flag_set(const Flag& flag) const { return true; }
 
 std::vector<std::string> CLIRequester::get_plain_args() const {
 	static const std::vector<std::string> s = {};

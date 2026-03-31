@@ -15,7 +15,7 @@ class CLIRequester;
  */
 class CLIParser {
 public:
-	CLIParser(std::ostream& stream);
+	CLIParser();
 
 	/**
 	 * @brief Adds option to the CLIParser, using dot notation enables user to set requirements
@@ -83,7 +83,6 @@ public:
 private:
 	std::unordered_map<std::string, std::unique_ptr<AbstractOption>> cache_;
 	std::unordered_map<std::string, std::string> alias_table_;
-	std::ostream& stream_;
 
 	std::string plain_arg_delimiter = "--";
 };

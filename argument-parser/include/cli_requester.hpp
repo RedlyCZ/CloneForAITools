@@ -26,7 +26,7 @@ public:
 	 * @param name basename of the option
 	 * @return const std::vector<T>&  - vector containing all the arguments of the option (can be 1 element long)
 	 */
-	template<typename T> const std::vector<T>& get_option_values(const std::string& name) const {
+	template<typename T> const std::vector<T>& get_option_values(const Option<T>& option) const {
 		// NOTE : NECESSARY FOR CODE TO COMPILE	
 		static const std::vector<T> v;
 		return v;

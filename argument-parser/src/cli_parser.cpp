@@ -8,6 +8,7 @@ Flag& CLIParser::add_flag(const std::string& basename) {
 	// NOTE : NECESSARY FOR CODE TO COMPILE
 	auto flag = std::make_unique<Flag>(basename);
 	Flag& flag_ref = *flag;
+	name_mapper_[basename] = options_.size();
 	options_.push_back(std::move(flag));
 	return flag_ref;
 }

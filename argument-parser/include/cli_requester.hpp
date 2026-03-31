@@ -48,13 +48,13 @@ public:
 	 * 
 	 * @return std::vector<std::string>
 	 */
-	std::vector<std::string> get_plain_args() const;
+	template<typename T> const T& get_positional_arg(const PositionalArgument<T>& arg) const {
+		return arg.value_;
+	}
 
 private:
 	friend class CLIParser;
 	std::vector<std::string> plain_args_;
-
-	void add_plain_arg(const std::string& arg);
 
 	CLIRequester();
 };

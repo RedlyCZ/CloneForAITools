@@ -10,7 +10,7 @@ int main(int argc, char* argv[])
     std::vector<std::string> args(argv + 1, argv + argc);
 
     CLIParser parser;
-
+    
     //Setting string option
     auto format = parser.add_option<std::string>("--format")
         .set_alias("-f")
@@ -45,10 +45,12 @@ int main(int argc, char* argv[])
         .set_alias("-V")
         .set_help_message("Print version information on standard output, then exit successfully.");
 
+    auto time = parser.add_positional_argument<std::string>("time")
+        .mandatory();
+
     parser.set_plain_arg_delimiter("--");
 
     CLIRequester req = parser.parse(args);
-    req.get_option_value(output);
 
     //you have to manually invoke help call
     if (req.is_flag_set(help)) {
@@ -83,15 +85,9 @@ int main(int argc, char* argv[])
         std::cout << "[Config] File mode: OVERWRITE\n";
     }
 
-    //accessing command as first plain arguments
-    const std::vector<std::string> plain_args = req.get_plain_args();
-    const std::string& cmd = plain_args[0];
-    if (!cmd.empty()) {
-        std::cout << "[Execution] Timing the command: " << cmd << "\n";
-    }
-    else {
-        std::cout << "[Execution] No command provided to time.\n";
-    }
+    //accessing time command
+    
+    std::cout << "[Execution] Timing the command: " << req.get_positional_arg(time) << "\n";
 
     return 0;
 }

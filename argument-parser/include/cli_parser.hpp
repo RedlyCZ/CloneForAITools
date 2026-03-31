@@ -27,9 +27,18 @@ public:
 	template<typename T> Option<T>& add_option(const std::string& basename) {
 		// NOTE : NECESSARY FOR CODE TO COMPILE
 		auto option = std::make_unique<Option<T>>(basename);
+		name_mapper_[basename] = options_.size();
 		Option<T>& option_ref = *option;
 		options_.push_back(std::move(option));		
 		return option_ref;
+	}
+
+	template<typename T> PositionalArgument<T>& add_positional_argument(const std::string& arg_name) {
+		auto arg = std::make_unique<PositionalArgument<T>>(arg_name);
+		name_mapper_[arg_name] = options_.size();
+		PositionalArgument<T>& arg_ref = *arg;
+		options_.push_back(std::move(arg));
+		return arg_ref;
 	}
 
 	/**

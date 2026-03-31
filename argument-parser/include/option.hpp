@@ -16,6 +16,9 @@ public:
 	virtual ~AbstractOption() = default;
 
 protected:
+	friend class CLIParser;
+	friend class CLIRequester;
+
 	std::string basename_;
 	bool mandatory_;
 	std::string help_message_;
@@ -51,6 +54,7 @@ public:
 	Option<T>& set_default(const T& value) { return static_cast<Option<T>&>(*this);}
 
 	Option<T>& build() { return static_cast<Option<T>&>(*this); }
+
 protected:
 	friend class CLIParser;
 	friend class CLIRequester;
@@ -115,5 +119,22 @@ private:
 
 	virtual void process(const std::string& arg) override {};
 };
+
+template<typename T> class PositionalArgument final : public AbstractOption {
+public:
+	PositionalArgument(const std::string& arg_name) : AbstractOption(arg_name) {};
+
+	PositionalArgument<T>& mandatory() { return *this; }
+
+	PositionalArgument<T>& set_default(const T& value) { return *this; }
+
+private:
+	friend class CLIRequester;
+	T value_;
+	T default_;
+
+	virtual void process(const std::string& arg) override {}
+};
+
 
 #endif // OPTION_

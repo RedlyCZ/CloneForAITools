@@ -66,7 +66,7 @@ protected:
 };
 
 template<>
-class Option<int> : public OptionBuilder<Option<int>> {
+class Option<int> final : public OptionBuilder<Option<int>> {
 public:
     using OptionBuilder<Option<int>>::OptionBuilder;
 
@@ -85,7 +85,7 @@ private:
 };
 
 template<>
-class Option<std::string> : public OptionBuilder<Option<std::string>> {
+class Option<std::string> final : public OptionBuilder<Option<std::string>> {
 public:
     using OptionBuilder<Option<std::string>>::OptionBuilder;
 
@@ -102,7 +102,7 @@ private:
 };
 
 template<>
-class Option<bool> : public OptionBuilder<Option<bool>> {
+class Option<bool> final : public OptionBuilder<Option<bool>> {
 public:
     using OptionBuilder<Option<bool>>::OptionBuilder;
 
@@ -114,7 +114,7 @@ private:
     virtual void process(const std::string& arg, AbstractOptionValue* option_value) const override {}
 };
 
-class Flag : public AbstractOption {
+class Flag final : public AbstractOption {
 public:
     Flag(const std::string& basename) : basename_(basename), mandatory_(false) {}
 

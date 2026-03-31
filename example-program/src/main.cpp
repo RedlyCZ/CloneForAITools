@@ -47,13 +47,6 @@ int main(int argc, char* argv[])
 
     parser.set_plain_arg_delimiter("--");
 
-
-    if (!parser.validate(args)) {
-        std::cerr << "Error: Invalid arguments provided.\n";
-        return 1;
-    }
-
-
     CLIRequester req = parser.parse(args);
 
     //you have to manually invoke help call

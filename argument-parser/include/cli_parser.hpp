@@ -15,7 +15,7 @@ class CLIRequester;
  */
 class CLIParser {
 public:
-	CLIParser(std::ostream& stream);
+	CLIParser();
 
 	/**
 	 * @brief Adds option to the CLIParser, using dot notation enables user to set requirements
@@ -50,27 +50,6 @@ public:
 	void add_alias(const std::string& alias, const std::string& basename);
 
 	/**
-	 * @brief removes an alias from its corresponding base name
-	 * 
-	 * @param alias alias you want to remove
-	 */
-	void remove_alias(const std::string& alias);
-
-	/**
-	 * @brief removes whole option and its aliases
-	 * 
-	 * @param basename the basename set to the option on creation
-	 */
-	void remove_option(const std::string& basename);
-
-	/**
-	 * @brief removes whole flag and its aliases
-	 * 
-	 * @param basename basename set to the flag on creation
-	 */
-	void remove_flag(const std::string& basename);
-
-	/**
 	 * @brief prints all the generated help messages and the user set help messages to all set options
 	 * has to be invoked manually by programmer
 	 * 
@@ -78,11 +57,11 @@ public:
 	void get_help();
 
 	/**
-	 * @brief Set the plain arg delimeter; after which all arguments are plain
+	 * @brief Set the plain arg delimiter; after which all arguments are plain
 	 * 
-	 * @param delimeter string which will serve as delimeter
+	 * @param delimiter string which will serve as delimiter
 	 */
-	void set_plain_arg_delimeter(const std::string& delimeter);
+	void set_plain_arg_delimiter(const std::string& delimiter);
 
 	/**
 	 * @brief validates all the requirements previously set for the options
@@ -104,9 +83,8 @@ public:
 private:
 	std::unordered_map<std::string, std::unique_ptr<AbstractOption>> cache_;
 	std::unordered_map<std::string, std::string> alias_table_;
-	std::ostream& stream_;
 
-	std::string plain_arg_delimeter = "--";
+	std::string plain_arg_delimiter = "--";
 };
 
 #endif // CLI_PARSER_

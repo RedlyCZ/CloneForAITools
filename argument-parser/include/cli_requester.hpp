@@ -21,15 +21,21 @@ class CLIRequester {
 public:
 	/**
 	 * @brief gives users all arguments of specific option
-	 * 
+	 * Caller must ensure that the CLIRequester and CLIParser object outlive the stored reference
 	 * @tparam type of the arguments
 	 * @param name basename of the option
 	 * @return const std::vector<T>&  - vector containing all the arguments of the option (can be 1 element long)
 	 */
-	template<typename T> const std::vector<T>& get_option_values(const std::string& name) const {
+	template<typename T> const std::vector<T>& get_option_values(const Option<T>& option) const {
 		// NOTE : NECESSARY FOR CODE TO COMPILE	
 		static const std::vector<T> v;
 		return v;
+	}
+
+	template<typename T> const T& get_option_value(const Option<T>& option) const {
+		// NOTE : NECESSARY FOR CODE TO COMPILE
+		static const std::vector<T> v;
+		return v.front();
 	}
 
 	/**
@@ -39,26 +45,20 @@ public:
 	 * @return true if flag is set
 	 * @return false otherwise
 	 */
-	bool get_flag(const std::string& name) const;
+	bool is_flag_set(const Flag& flag) const;
 
 	/**
-	 * @brief Returns one plain argument from command line
+	 * @brief Returns vector of plain arguments from command line
 	 * 
-	 * @param index index of the argument ordered as user did on command line
-	 * @return const std::string& 
+	 * @return std::vector<std::string>
 	 */
-	const std::string& get_plain_arg(int index) const;
+	std::vector<std::string> get_plain_args() const;
 
 private:
 	friend class CLIParser;
 	std::unordered_map<std::string, std::unique_ptr<AbstractOptionValue>> options_;
 	std::set<std::string> flags_;
 	std::vector<std::string> plain_args_;
-
-	template<typename T> void add_option_value(const std::string& name, const T& value) { 
-		// NOTE : NECESSARY FOR CODE TO COMPILE	
-		return; 
-	}
 
 	void add_flag(const std::string& name);
 

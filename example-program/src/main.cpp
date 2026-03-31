@@ -93,7 +93,8 @@ int main(int argc, char* argv[])
     }
 
     //accessing command as first plain argument
-    const std::string& cmd = req.get_plain_args()[0];
+    const std::vector<std::string> plain_args = req.get_plain_args();
+    const std::string& cmd = plain_args[0];
     if (!cmd.empty()) {
         std::cout << "[Execution] Timing the command: " << cmd << "\n";
     }

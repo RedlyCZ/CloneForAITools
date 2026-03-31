@@ -99,6 +99,25 @@ int main(int argc, char* argv[]) {
 }
 ```
 
-## Sestavení
-Je zcela obstaráno přiloženým CMake a skripty.
+## Sestavení a integrace
+### Sestavení projektu
+Pro rychlé sestavení knihovny a ukázkového programu (`example-program`) využijte připravené skripty, které automaticky zkonfigurují a sestaví projekt pomocí CMake presetů do složky `build`:
 
+* **Linux:** Spusťte `./install.sh`
+* **Windows:** Spusťte `install.bat`
+
+### Použití ve vlastním projektu
+Knihovna je navržena tak, aby šla snadno integrovat do jiných CMake projektů.
+
+1. Zkopírujte složku `argument-parser` do adresáře vašeho projektu.
+2. Ve vašem hlavním `CMakeLists.txt` přidejte tuto složku a nalinkujte knihovnu k vašemu programu:
+
+`add_subdirectory(#zde cesta k argument-parser složce)`
+`target_link_libraries(my_app PRIVATE argument-parser)`
+
+## Generování dokumentace
+Projekt obsahuje Doxygen konfigurační soubor pro generování API dokumentace
+
+1. Ujistěte se, že máte nainstalovaný `doxygen`.
+2. Z kořenového adresáře projektu spusťte příkaz: `doxygen docs/Doxyfile`
+3. Vygenerovaná dokumentace se uloží do složky `html/`. Pro její zobrazení otevřete soubor `html/index.html` ve svém webovém prohlížeči.

@@ -78,11 +78,11 @@ public:
 	void get_help();
 
 	/**
-	 * @brief Set the plain arg delimeter; after which all arguments are plain
+	 * @brief Set the plain arg delimiter; after which all arguments are plain
 	 * 
-	 * @param delimeter string which will serve as delimeter
+	 * @param delimiter string which will serve as delimiter
 	 */
-	void set_plain_arg_delimeter(const std::string& delimeter);
+	void set_plain_arg_delimiter(const std::string& delimiter);
 
 	/**
 	 * @brief validates all the requirements previously set for the options
@@ -106,7 +106,7 @@ private:
 	std::unordered_map<std::string, std::string> alias_table_;
 	std::ostream& stream_;
 
-	std::string plain_arg_delimeter = "--";
+	std::string plain_arg_delimiter = "--";
 };
 
 #endif // CLI_PARSER_

@@ -28,6 +28,6 @@ void CLIParser::remove_flag(const std::string& basename) {}
 
 void CLIParser::get_help() {}
 
-void CLIParser::set_plain_arg_delimeter(const std::string& delimeter) {}
+void CLIParser::set_plain_arg_delimiter(const std::string& delimiter) {}
 
 bool CLIParser::validate(const std::vector<std::string>& args) { return true; };

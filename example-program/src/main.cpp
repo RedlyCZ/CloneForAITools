@@ -13,28 +13,28 @@ int main(int argc, char* argv[])
 
     //Setting string option
     auto format = parser.add_option<std::string>("--format")
-        .set_allias("-f")
+        .set_alias("-f")
         .set_argc(1)
         .set_help_message("Specify output format, possibly overriding the format specified in the environment variable TIME.")
         .build();
 
     //making a flag
     auto portability = parser.add_flag("--portability")
-        .set_allias("-p")
+        .set_alias("-p")
         .set_help_message("Use the portable output format.");
 
     auto output = parser.add_option<std::string>("--output")
-        .set_allias("-o")
+        .set_alias("-o")
         .set_argc(1)
         .set_help_message("Do not send the results to stderr, but overwrite the specified file.")
         .build();
 
     auto append = parser.add_flag("--append")
-        .set_allias("-a")
+        .set_alias("-a")
         .set_help_message("(Used together with -o.) Do not overwrite but append.");
 
     auto verbose = parser.add_flag("--verbose")
-        .set_allias("-v")
+        .set_alias("-v")
         .set_help_message("Give very verbose output about all the program knows about.");
 
     // GNU Standard Options
@@ -42,12 +42,17 @@ int main(int argc, char* argv[])
         .set_help_message("Print a usage message on standard output and exit successfully.");
 
     auto version = parser.add_flag("--version")
-        .set_allias("-V")
+        .set_alias("-V")
         .set_help_message("Print version information on standard output, then exit successfully.");
 
     parser.set_plain_arg_delimiter("--");
 
+    auto a = parser.add_option<std::string>("a").build();
+
+    
+
     CLIRequester req = parser.parse(args);
+    req.get_option_value(output);
 
     //you have to manually invoke help call
     if (req.is_flag_set(help)) {

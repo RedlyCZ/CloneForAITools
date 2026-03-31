@@ -28,7 +28,7 @@ public:
 		// NOTE : NECESSARY FOR CODE TO COMPILE
 		auto option = std::make_unique<Option<T>>(basename);
 		Option<T>& option_ref = *option;
-		options_.push_back(std::move(option));
+		options_.push_back(std::move(option));		
 		return option_ref;
 	}
 
@@ -63,6 +63,7 @@ public:
 	CLIRequester parse(const std::vector<std::string>& args);
 
 private:
+	friend class CLIRequester;
 	std::vector<std::unique_ptr<AbstractOption>> options_;
 	std::unordered_map<std::string, std::size_t> name_mapper_;
 

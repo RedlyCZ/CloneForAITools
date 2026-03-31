@@ -6,12 +6,9 @@
 #include <memory>
 #include <unordered_map>
 #include <set>
-#include <iostream>
 
 #include "option.hpp"
-
-class CLIParser;
-class AbstractOptionValue;
+#include "cli_parser.hpp"
 
 /**
  * @brief Class which enables programmer to access user set argument of options on command line
@@ -28,14 +25,13 @@ public:
 	 */
 	template<typename T> const std::vector<T>& get_option_values(const Option<T>& option) const {
 		// NOTE : NECESSARY FOR CODE TO COMPILE	
-		static const std::vector<T> v;
-		return v;
+		return option.values_;
 	}
 
 	template<typename T> const T& get_option_value(const Option<T>& option) const {
 		// NOTE : NECESSARY FOR CODE TO COMPILE
-		static const std::vector<T> v;
-		return v.front();
+		if (option.values_.empty()) return option.default_;
+		return option.values_.front();
 	}
 
 	/**
@@ -56,11 +52,7 @@ public:
 
 private:
 	friend class CLIParser;
-	std::unordered_map<std::string, std::unique_ptr<AbstractOptionValue>> options_;
-	std::set<std::string> flags_;
 	std::vector<std::string> plain_args_;
-
-	void add_flag(const std::string& name);
 
 	void add_plain_arg(const std::string& arg);
 

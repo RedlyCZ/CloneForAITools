@@ -10,6 +10,4 @@ std::vector<std::string> CLIRequester::get_plain_args() const {
 	return s;
 }
 
-void CLIRequester::add_flag(const std::string& name) { return; }
-
 void CLIRequester::add_plain_arg(const std::string& arg) { return; }

@@ -6,148 +6,138 @@
 #include <vector>
 #include <climits>
 #include <functional>
+#include <iostream>
 
 class CLIParser;
-class AbstractOptionValue;
+class CLIRequester;
 
 class AbstractOption {
 public:
-    virtual ~AbstractOption() = default;
+	virtual ~AbstractOption() = default;
 
 protected:
-    virtual void process(const std::string& arg, AbstractOptionValue* option_value) const = 0;
+	friend class CLIParser;
+	friend class CLIRequester;
+
+	std::string basename_;
+	bool mandatory_;
+	std::string help_message_;
+
+	std::set<std::string> aliases_;
+
+	AbstractOption(const std::string& basename) : basename_(basename), mandatory_(false) {}
+
+	virtual void process(const std::string& arg) = 0;
+};
+
+template<typename T> class Option;
+
+template<typename T>
+class OptionBase : public AbstractOption {
+public:
+	OptionBase(const std::string& basename) : AbstractOption(basename) {}
+	
+	Option<T>& mandatory() { return static_cast<Option<T>&>(*this); }
+
+	Option<T>& set_alias(const std::string& alias) { return static_cast<Option<T>&>(*this); }
+
+	Option<T>& set_argc(int argc) {	return static_cast<Option<T>&>(*this); }
+
+	Option<T>& set_argc(int min_argc, int max_argc) { return static_cast<Option<T>&>(*this); }
+
+	Option<T>& set_help_message(const std::string& message) { return static_cast<Option<T>&>(*this); }
+
+	Option<T>& set_parse_method(std::function<T(const std::string&)> f) { return static_cast<Option<T>&>(*this); }
+	
+	Option<T>& set_validation_method(std::function<bool(const T&)> f) {	return static_cast<Option<T>&>(*this); }
+
+	Option<T>& set_default(const T& value) { return static_cast<Option<T>&>(*this);}
+
+	Option<T>& build() { return static_cast<Option<T>&>(*this); }
+
+protected:
+	friend class CLIParser;
+	friend class CLIRequester;
+
+	int min_argc_, max_argc_;
+
+	std::function<T(const std::string&)> parse_func_;
+	std::function<bool(const T&)> validation_func_;
+	std::vector<T> values_;
+	T default_;
+
+	virtual void process(const std::string& arg) override {}
 };
 
 template<typename T>
-class OptionBuilder : public AbstractOption {
-public:
-    OptionBuilder(const std::string& basename) : basename_(basename), min_argc_(1), max_argc_(1), mandatory_(false) {};
-
-    T& mandatory() { return static_cast<T&>(*this); }
-
-    T& set_allias(const std::string& allias) { return static_cast<T&>(*this); }
-
-    T& set_argc(int min, int max) { return static_cast<T&>(*this); }
-
-    T& set_argc(int argc) { return static_cast<T&>(*this); }
-
-    T& set_help_message(const std::string& message) { return static_cast<T&>(*this); }
-
-    T& build() { return static_cast<T&>(*this); }
-
-protected:
-    std::string basename_;
-    int min_argc_, max_argc_;
-    bool mandatory_;
-    std::string help_message_;
-
-    std::set<std::string> alliases_;
-};
-
-template<typename T>
-class Option : public OptionBuilder<Option<T>> {
-public:
-    using OptionBuilder<Option<T>>::OptionBuilder;
-
-    Option<T>& set_parse_method(std::function<T(const std::string&)>&& parse_func) { return *this; }
-
-    Option<T>& set_validation_method(std::function<bool(const T&)>&& validation_func) { return *this; }
-
-    Option<T>& set_default(const T& value) { return *this; }
-
-    virtual void process(const std::string& arg, AbstractOptionValue* option_value) const override {}
-
-protected:
-    std::function<T(const std::string&)> parse_func_;
-
-    std::function<bool(const T&)> validation_func_;
-
-    T default_;
+class Option : public OptionBase<T> {
+	using OptionBase<T>::OptionBase;
 };
 
 template<>
-class Option<int> : public OptionBuilder<Option<int>> {
+class Option<int> final : public OptionBase<int> {
 public:
-    using OptionBuilder<Option<int>>::OptionBuilder;
+	using OptionBase<int>::OptionBase;
 
-    Option<int>& set_min_value(int val) { return *this; }
+	Option<int>& set_min_value(int val) { return *this; }
 
-    Option<int>& set_max_value(int val) { return *this; }
+	Option<int>& set_max_value(int val) { return *this; }
 
-    Option<int>& set_validation_method(std::function<bool(int)>&& validation_func) { return *this; }
-
-    Option<int>& set_default(int value) { return *this; }
+	Option<int>& build() { return *this; }
 
 private:
-    int min_val_ = INT_MIN, max_val_ = INT_MAX;
-
-    virtual void process(const std::string& arg, AbstractOptionValue* option_value) const override {}
+	virtual void process(const std::string& arg) override {}
 };
 
 template<>
-class Option<std::string> : public OptionBuilder<Option<std::string>> {
+class Option<std::string> final : public OptionBase<std::string> {
 public:
-    using OptionBuilder<Option<std::string>>::OptionBuilder;
+	using OptionBase<std::string>::OptionBase;
 
-    Option<std::string>& set_enum_values(const std::set<std::string>& enums) { return *this; };
+	Option<std::string>& set_enum_values(const std::set<std::string>& enums) { return *this; };
 
-    Option<std::string>& set_validation_method(std::function<bool(const std::string&)>&& validation_func) { return *this; }
-
-    Option<std::string>& set_default(const std::string& value) { return *this; }
+	Option<std::string>& build() { return *this; }
 
 private:
-    std::set<std::string> enum_values_;
+	std::set<std::string> enum_values_;
 
-    virtual void process(const std::string& arg, AbstractOptionValue* option_value) const override {}
+	virtual void process(const std::string& arg) override {}
 };
 
-template<>
-class Option<bool> : public OptionBuilder<Option<bool>> {
+class Flag final : public AbstractOption {
 public:
-    using OptionBuilder<Option<bool>>::OptionBuilder;
+	Flag(const std::string& basename) : AbstractOption(basename) {}
 
-    Option<bool>& set_validation_method(std::function<bool(bool)>&& validation_func) { return *this; }
+	Flag& mandatory() { return *this; }
 
-    Option<bool>& set_default(bool value) { return *this; }
+	Flag& set_alias(const std::string& allias) { return *this; }
+
+	Flag& set_help_message(const std::string& message) { return *this; }
 
 private:
-    virtual void process(const std::string& arg, AbstractOptionValue* option_value) const override {}
+	friend class CLIParser;
+	friend class CLIRequester;
+
+	bool set_;
+
+	virtual void process(const std::string& arg) override {};
 };
 
-class Flag : public AbstractOption {
+template<typename T> class PositionalArgument final : public AbstractOption {
 public:
-    Flag(const std::string& basename) : basename_(basename), mandatory_(false) {}
+	PositionalArgument(const std::string& arg_name) : AbstractOption(arg_name) {};
 
-    Flag& set_allias(const std::string& allias) { return *this; }
+	PositionalArgument<T>& mandatory() { return *this; }
 
-    Flag& mandatory() { return *this; }
-
-    Flag& set_help_message(const std::string& message) { return *this; }
+	PositionalArgument<T>& set_default(const T& value) { return *this; }
 
 private:
-    std::string basename_;
-    bool mandatory_;
-    std::string help_message_;
+	friend class CLIRequester;
+	T value_;
+	T default_;
 
-    std::set<std::string> alliases_;
-
-    virtual void process(const std::string& arg, AbstractOptionValue* option_value) const override {};
+	virtual void process(const std::string& arg) override {}
 };
 
-class AbstractOptionValue {
-public:
-    virtual ~AbstractOptionValue() = default;
-};
-
-template<typename T> class OptionValue : public AbstractOptionValue {
-public:
-    OptionValue() = default;
-
-    const std::vector<T>& get_values() const { return values_; }
-
-    void add_value(const T& value) { values_.push_back(value); }
-private:
-    std::vector<T> values_;
-};
 
 #endif // OPTION_

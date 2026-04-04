@@ -10,49 +10,47 @@ int main(int argc, char* argv[])
     std::vector<std::string> args(argv + 1, argv + argc);
 
     CLIParser parser;
+    
+    // VERY IMPORTANT : auto&& HAS TO BE USED, PURE auto IS NOT ENOUGH AS IT DROPS REFERENCE 
 
     //Setting string option
-    auto format = parser.add_option<std::string>("--format")
-        .set_allias("-f")
+    auto&& format = parser.add_option<std::string>("--format")
+        .set_alias("-f")
         .set_argc(1)
         .set_help_message("Specify output format, possibly overriding the format specified in the environment variable TIME.")
         .build();
 
     //making a flag
-    auto portability = parser.add_flag("--portability")
-        .set_allias("-p")
+    auto&& portability = parser.add_flag("--portability")
+        .set_alias("-p")
         .set_help_message("Use the portable output format.");
 
-    auto output = parser.add_option<std::string>("--output")
-        .set_allias("-o")
+    auto&& output = parser.add_option<std::string>("--output")
+        .set_alias("-o")
         .set_argc(1)
         .set_help_message("Do not send the results to stderr, but overwrite the specified file.")
         .build();
 
-    auto append = parser.add_flag("--append")
-        .set_allias("-a")
+    auto&& append = parser.add_flag("--append")
+        .set_alias("-a")
         .set_help_message("(Used together with -o.) Do not overwrite but append.");
 
-    auto verbose = parser.add_flag("--verbose")
-        .set_allias("-v")
+    auto&& verbose = parser.add_flag("--verbose")
+        .set_alias("-v")
         .set_help_message("Give very verbose output about all the program knows about.");
 
     // GNU Standard Options
-    auto help = parser.add_flag("--help")
+    auto&& help = parser.add_flag("--help")
         .set_help_message("Print a usage message on standard output and exit successfully.");
 
-    auto version = parser.add_flag("--version")
-        .set_allias("-V")
+    auto&& version = parser.add_flag("--version")
+        .set_alias("-V")
         .set_help_message("Print version information on standard output, then exit successfully.");
 
+    auto&& time = parser.add_positional_argument<std::string>("time")
+        .mandatory();
+
     parser.set_plain_arg_delimiter("--");
-
-
-    if (!parser.validate(args)) {
-        std::cerr << "Error: Invalid arguments provided.\n";
-        return 1;
-    }
-
 
     CLIRequester req = parser.parse(args);
 
@@ -89,15 +87,9 @@ int main(int argc, char* argv[])
         std::cout << "[Config] File mode: OVERWRITE\n";
     }
 
-    //accessing command as first plain arguments
-    const std::vector<std::string> plain_args = req.get_plain_args();
-    const std::string& cmd = plain_args[0];
-    if (!cmd.empty()) {
-        std::cout << "[Execution] Timing the command: " << cmd << "\n";
-    }
-    else {
-        std::cout << "[Execution] No command provided to time.\n";
-    }
+    //accessing time command
+    
+    std::cout << "[Execution] Timing the command: " << req.get_positional_arg(time) << "\n";
 
     return 0;
 }

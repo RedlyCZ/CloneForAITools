@@ -115,6 +115,9 @@ public:
 	Flag& set_help_message(const std::string& message) { return *this; }
 
 private:
+	friend class CLIParser;
+	friend class CLIRequester;
+
 	bool set_;
 
 	virtual void process(const std::string& arg) override {};

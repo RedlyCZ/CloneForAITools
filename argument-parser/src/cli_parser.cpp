@@ -6,14 +6,12 @@ CLIParser::CLIParser() {}
 
 Flag& CLIParser::add_flag(const std::string& basename) {
 	// NOTE : NECESSARY FOR CODE TO COMPILE
-	alias_table_[basename] = basename;
-	auto option = std::make_unique<Flag>(basename);
-	Flag& ref = *option;
-	cache_[basename] = std::move(option);
-	return ref;
+	auto flag = std::make_unique<Flag>(basename);
+	Flag& flag_ref = *flag;
+	name_mapper_[basename] = options_.size();
+	options_.push_back(std::move(flag));
+	return flag_ref;
 }
-
-void CLIParser::add_alias(const std::string& alias, const std::string& basename) {}
 
 CLIRequester CLIParser::parse(const std::vector<std::string>& args) {
 	CLIRequester req;
@@ -23,5 +21,3 @@ CLIRequester CLIParser::parse(const std::vector<std::string>& args) {
 void CLIParser::get_help() {}
 
 void CLIParser::set_plain_arg_delimiter(const std::string& delimiter) {}
-
-bool CLIParser::validate(const std::vector<std::string>& args) { return true; };

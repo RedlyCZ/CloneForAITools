@@ -26,11 +26,19 @@ public:
 	 */
 	template<typename T> Option<T>& add_option(const std::string& basename) {
 		// NOTE : NECESSARY FOR CODE TO COMPILE
-		alias_table_[basename] = basename;
 		auto option = std::make_unique<Option<T>>(basename);
-		Option<T>& ref = *option;
-		cache_[basename] = std::move(option);
-		return ref;
+		name_mapper_[basename] = options_.size();
+		Option<T>& option_ref = *option;
+		options_.push_back(std::move(option));		
+		return option_ref;
+	}
+
+	template<typename T> PositionalArgument<T>& add_positional_argument(const std::string& arg_name) {
+		auto arg = std::make_unique<PositionalArgument<T>>(arg_name);
+		name_mapper_[arg_name] = options_.size();
+		PositionalArgument<T>& arg_ref = *arg;
+		options_.push_back(std::move(arg));
+		return arg_ref;
 	}
 
 	/**
@@ -40,14 +48,6 @@ public:
 	 * @return Flag& 
 	 */
 	Flag& add_flag(const std::string& basename);
-
-	/**
-	 * @brief add new alias to some option, now the end user can type this alias in command line and it will behave like the former option
-	 * 
-	 * @param alias the alias we want our option to have
-	 * @param basename base name of the option
-	 */
-	void add_alias(const std::string& alias, const std::string& basename);
 
 	/**
 	 * @brief prints all the generated help messages and the user set help messages to all set options
@@ -64,15 +64,6 @@ public:
 	void set_plain_arg_delimiter(const std::string& delimiter);
 
 	/**
-	 * @brief validates all the requirements previously set for the options
-	 * 
-	 * @param args command line arguments
-	 * @return true if all option requirements are valid
-	 * @return false otherwise
-	 */
-	bool validate(const std::vector<std::string>& args);
-
-	/**
 	 * @brief gives programmers CLIRequester object from which they can get option arguments
 	 * 
 	 * @param args command line argument
@@ -81,8 +72,9 @@ public:
 	CLIRequester parse(const std::vector<std::string>& args);
 
 private:
-	std::unordered_map<std::string, std::unique_ptr<AbstractOption>> cache_;
-	std::unordered_map<std::string, std::string> alias_table_;
+	friend class CLIRequester;
+	std::vector<std::unique_ptr<AbstractOption>> options_;
+	std::unordered_map<std::string, std::size_t> name_mapper_;
 
 	std::string plain_arg_delimiter = "--";
 };

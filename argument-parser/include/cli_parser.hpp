@@ -36,14 +36,13 @@ public:
 	/**
 	 * @brief adds an positional argument, using dot notation enables user to set requirements
 	 * 
-	 * @tparam T 
-	 * @param arg_name 
-	 * @return PositionalArgument<T>& 
+	 * @param arg_name - name of the positional argument
+	 * @return PositionalArgument& - reference to freshly added positional argument
 	 */
-	template<typename T> PositionalArgument<T>& add_positional_argument(const std::string& arg_name) {
-		auto arg = std::make_unique<PositionalArgument<T>>(arg_name);
+	PositionalArgument& add_positional_argument(const std::string& arg_name) {
+		auto arg = std::make_unique<PositionalArgument>(arg_name);
 		name_mapper_[arg_name] = options_.size();
-		PositionalArgument<T>& arg_ref = *arg;
+		PositionalArgument& arg_ref = *arg;
 		options_.push_back(std::move(arg));
 		return arg_ref;
 	}

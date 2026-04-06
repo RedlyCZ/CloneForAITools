@@ -52,11 +52,12 @@ public:
 	bool is_flag_set(const Flag& flag) const;
 
 	/**
-	 * @brief Returns vector of plain arguments from command line
+	 * @brief Returns value of positional argument 
 	 * 
-	 * @return std::vector<std::string>
+	 * @param PositionalArgument& - reference to instance of positional argument
+	 * @return const std::string& - value of positional argument
 	 */
-	template<typename T> const T& get_positional_arg(const PositionalArgument<T>& arg) const {
+	const std::string& get_positional_arg(const PositionalArgument& arg) const {
 		return arg.value_;
 	}
 

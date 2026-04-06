@@ -61,8 +61,6 @@ public:
 	 */
 	Option<T>& set_argc(int argc) {	return static_cast<Option<T>&>(*this); }
 
-	Option<T>& set_argc(int min_argc, int max_argc) { return static_cast<Option<T>&>(*this); }
-
 	/**
 	 * @brief Set the help message that will be displayed when help is invoked from CLIRequester
 	 * 
@@ -95,6 +93,11 @@ public:
 	 */
 	Option<T>& set_default(const T& value) { return static_cast<Option<T>&>(*this);}
 
+	/*
+	* @brief Build the option and verify all option properties
+	* 
+	* @return Option<T>& technical, user shouldnt touch this
+	*/
 	Option<T>& build() { return static_cast<Option<T>&>(*this); }
 
 protected:
@@ -121,10 +124,27 @@ class Option<int> final : public OptionBase<int> {
 public:
 	using OptionBase<int>::OptionBase;
 
+	/*
+	* @brief Allow user to set minimum possible value of integer Option<int>
+	*
+	* @param int - minimum value
+	* @return Option<int>& technical, user shouldnt touch this
+	*/
 	Option<int>& set_min_value(int val) { return *this; }
 
+	/*
+	* @brief Allow user to set maximum possible value of integer Option<int>
+	* 
+	* @param int - maximum value
+	* @return Option<int>& technical, user shouldnt touch this
+	*/
 	Option<int>& set_max_value(int val) { return *this; }
 
+	/*
+	* @brief Build the option and verify all option properties
+	*
+	* @return Option<int>& technical, user shouldnt touch this
+	*/
 	Option<int>& build() { return *this; }
 
 private:
@@ -136,8 +156,19 @@ class Option<std::string> final : public OptionBase<std::string> {
 public:
 	using OptionBase<std::string>::OptionBase;
 
+	/*
+	* @brief Allow user to set enum of accepted values
+	* 
+	* @param const std::set<std::string>& - set of accepted enums
+	* @return Option<std::string>& technical, user shouldnt touch this
+	*/
 	Option<std::string>& set_enum_values(const std::set<std::string>& enums) { return *this; };
 
+	/*
+	* @brief Build the option and verify all option properties
+	*
+	* @return Option<std::string>& technical, user shouldnt touch this
+	*/
 	Option<std::string>& build() { return *this; }
 
 private:
@@ -150,10 +181,27 @@ class Flag final : public AbstractOption {
 public:
 	Flag(const std::string& basename) : AbstractOption(basename) {}
 
+	/*
+	* @brief Allow user to set flag as mandatory
+	* 
+	* @return Flag& technical, user shouldnt touch this 
+	*/
 	Flag& mandatory() { return *this; }
 
+	/*
+	* @brief Allow user to set flag allias
+	*
+	* @param const std::string& - allias for flag
+	* @return Flag& technical, user shouldnt touch this
+	*/
 	Flag& set_alias(const std::string& allias) { return *this; }
 
+	/*
+	* @brief Allow user to set flag help message
+	*
+	* @param const std::string& - allias for flag
+	* @return Flag& technical, user shouldnt touch this
+	*/
 	Flag& set_help_message(const std::string& message) { return *this; }
 
 	Flag& build() { return *this; }
@@ -167,20 +215,19 @@ private:
 	virtual void process(const std::string& arg) override {};
 };
 
-template<typename T> class PositionalArgument final : public AbstractOption {
+class PositionalArgument final : public AbstractOption {
 public:
 	PositionalArgument(const std::string& arg_name) : AbstractOption(arg_name) {};
 
-	PositionalArgument<T>& mandatory() { return *this; }
+	PositionalArgument& mandatory() { return *this; }
 
-	PositionalArgument<T>& set_default(const T& value) { return *this; }
+	PositionalArgument& set_default(const std::string& value) { return *this; }
 
-	PositionalArgument<T>& build() { return *this; }
+	PositionalArgument& build() { return *this; }
 
 private:
 	friend class CLIRequester;
-	T value_;
-	T default_;
+	std::string value_;
 
 	virtual void process(const std::string& arg) override {}
 };

@@ -28,6 +28,9 @@ Pro nastavení aliasu pak:
 
 Různé optiony se stejným jménem se nepřipouští, stejně jako option s prázdným jménem.
 
+Plain argumenty se nastavují obdobně jako options, ale připouští se **pouze typu string**.
+Lze u nich nastavit zda jsou *mandatory* a jaká je jejich *defaultní hodnota*.
+
 ### Extrakce hodnot z *CLIRequesteru*
 Konkrétní CLIRequester je získán z CLIParseru po vložení argumentů příkazové řádky:  
 `CLIRequester req = parser.parse(args);`  
@@ -38,8 +41,8 @@ Konkrétní argumenty optionu jsou pak vydány *buďto* jako *std::vector hodnot
 `auto&& port_val = req.get_option_value(ports);`
 (technicky vrací první prvek vektoru který by vracel `.get_option_values`)
 
-Plain argumenty jsou k přistoupení jako vektor stringů (v pořadí jako na command line) takto:  
-`auto plain_args = req.get_plain_args();`
+Hodnoty plain argumentů získáte takto:
+`string& = req.get_positional_arg(command);`
 
 ## Jednoduchý příklad
 ```

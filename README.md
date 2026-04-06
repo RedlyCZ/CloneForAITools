@@ -12,19 +12,28 @@ Poté uživatel nakonfigurovanému objektu předá skutečné runtime argumenty 
 ## Návod k základnímu použití
 ### Nastavení v rámci *CLIParseru*
 Po instanciaci *CLIParseru* lze přidat option metodou
-`auto&& option_key = parser.add_option<typ optionu>(jméno);`
+`auto&& option_key = parser.add_option<typ optionu>(jméno).build();`
 
 Tečkovou notací pak lze optionu přidat chtěné vlastnosti, například:  
-`.add_option<int>("--repetitions").set_argc(1).set_min_value(1).set_max_value(10).mandatory();`  
+`.add_option<int>("--repetitions").set_argc(1).set_min_value(1).set_max_value(10).mandatory().build();`  
 kde vzniklý **povinný** option **--repetitions** přijímá **jeden** argument typu **integer** s **minimální hodnotou 1** a **maximální hodnotou 10**.
 Tyto podmínky by pak byly kontrolovány při validaci command line.
 
 Obdobně je zadávána i *help message* náležející k danému optionu:  
-`auto&& flag_key = parser.add_flag("-r").set_help_message("Deletes folder recursively (containing their inputs)");`  
+`auto&& flag_key = parser.add_flag("-r").set_help_message("Deletes folder recursively (containing their inputs)").build();`  
 K vyvolání všech help messages pak slouží metoda `.get_help()`
 
 Pro nastavení aliasu pak:  
-`auto&& flag_key = parser.add_flag("-r").add_alias("--recursive");`  
+`auto&& flag_key = parser.add_flag("-r").add_alias("--recursive").build();`
+
+Různé optiony se stejným jménem se nepřipouští, stejně jako option s prázdným jménem.
+
+Plain argumenty se nastavují obdobně jako options, ale připouští se **pouze typu string**.
+Lze u nich nastavit zda jsou *mandatory* a jaká je jejich *defaultní hodnota*.
+`auto&& time = parser.add_positional_argument("time")  
+        .mandatory()
+        .build();`
+
 
 ### Extrakce hodnot z *CLIRequesteru*
 Konkrétní CLIRequester je získán z CLIParseru po vložení argumentů příkazové řádky:  
@@ -36,6 +45,8 @@ Konkrétní argumenty optionu jsou pak vydány *buďto* jako *std::vector hodnot
 `auto&& port_val = req.get_option_value(ports);`
 (technicky vrací první prvek vektoru který by vracel `.get_option_values`)
 
+Hodnoty plain argumentů získáte takto:
+`string& = req.get_positional_arg(command);`
 
 ## Jednoduchý příklad
 ```
@@ -51,7 +62,7 @@ int main(int argc, char* argv[]) {
     CLIParser parser;
 
     // Registrace jednoduchého flagu
-    auto&& verbose = parser.add_flag("--verbose");
+    auto&& verbose = parser.add_flag("--verbose").build();
 
     // Parsování argumentů
     CLIRequester req = parser.parse(args);
@@ -82,10 +93,13 @@ int main(int argc, char* argv[]) {
           .set_max_value(65535)
           .add_alias("-p")
           .mandatory();
+          .build();
 
     // Přidání textového option s omezením na konkrétní hodnoty
     auto&& mode = parser.add_option<std::string>("--mode")
-          .set_enum_values({"release", "debug"});
+          .set_enum_values({"release", "debug"})
+          .build();
+
 
     // Parsování argumentů
     CLIRequester req = parser.parse(args);

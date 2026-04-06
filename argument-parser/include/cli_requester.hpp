@@ -16,18 +16,26 @@
  */
 class CLIRequester {
 public:
+
 	/**
 	 * @brief gives users all arguments of specific option
 	 * Caller must ensure that the CLIRequester and CLIParser object outlive the stored reference
-	 * @tparam type of the arguments
-	 * @param name basename of the option
-	 * @return const std::vector<T>&  - vector containing all the arguments of the option (can be 1 element long)
+	 * @tparam T type of the arguments
+	 * @param option a key (pointer) you got at CLIParser setup, which you now use to get its value
+	 * @return const std::vector<T>& - vector containing all the arguments of the option (can be 1 element long)
 	 */
 	template<typename T> const std::vector<T>& get_option_values(const Option<T>& option) const {
 		// NOTE : NECESSARY FOR CODE TO COMPILE	
 		return option.values_;
 	}
 
+	/**
+	 * @brief gives user the first argument of specific option
+	 * 
+	 * @tparam T type of the argument
+	 * @param option a key (pointer) you got at CLIParser setup, which you now use to get its value
+	 * @return const T& first argument of the option
+	 */
 	template<typename T> const T& get_option_value(const Option<T>& option) const {
 		// NOTE : NECESSARY FOR CODE TO COMPILE
 		if (option.values_.empty()) return option.default_;
@@ -37,7 +45,7 @@ public:
 	/**
 	 * @brief tells programmer whether user has set flag on command line input
 	 * 
-	 * @param name basename of the flag
+	 * @param flag a key (pointer) you got at CLIParser setup, which you now use to get its value
 	 * @return true if flag is set
 	 * @return false otherwise
 	 */

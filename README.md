@@ -30,6 +30,10 @@ Různé optiony se stejným jménem se nepřipouští, stejně jako option s pr�
 
 Plain argumenty se nastavují obdobně jako options, ale připouští se **pouze typu string**.
 Lze u nich nastavit zda jsou *mandatory* a jaká je jejich *defaultní hodnota*.
+`auto&& time = parser.add_positional_argument("time")  
+        .mandatory()
+        .build();`
+
 
 ### Extrakce hodnot z *CLIRequesteru*
 Konkrétní CLIRequester je získán z CLIParseru po vložení argumentů příkazové řádky:  

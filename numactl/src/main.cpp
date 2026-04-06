@@ -5,6 +5,7 @@
 #include <vector>
 #include <iostream>
 #include <set>
+#include <string>
 
 class NumaPolicy {
 public:
@@ -14,52 +15,53 @@ public:
 	// etc.
 };
 
-void run_program_with_numa_policy(const CLIRequester& req, const NumaPolicy& numa) {
-	auto plain_args = req.get_plain_args();
-	auto&& program_to_run = plain_args[0]; 
-	// tipuji, že by to byl 0-based, takže najde to přesně ten program
-
-	if (!plain_args.empty()) {
-		plain_args.erase(plain_args.begin());
-	}
-
-	auto& arguments = plain_args;
-
-	// něco co by zavolalo ten program s arguments
+void run_program_with_numa_policy(std::string command, const NumaPolicy& numa) {
+	// něco co by zavolalo daný command
 }
 
 int main(int argc, char* argv[]) {
 	std::vector<std::string> args(argv + 1, argv + argc);
 	CLIParser parser;
 
-	auto hw = parser.add_flag("--hardware").set_help_message("Print hardware configuration.");
-	parser.add_alias("-H", "--hardware");
+	auto&& hw = parser.add_flag("--hardware")
+					  .set_help_message("Print hardware configuration.")
+					  .set_alias("-H")
+					  .build();
 
-	auto show = parser.add_flag("--show").set_help_message("Show current NUMA policy.");
-	parser.add_alias("-S", "--show");
+	auto&& show = parser.add_flag("--show")
+					  .set_help_message("Show current NUMA policy.")
+					  .set_alias("-S")
+					  .build();
 
 	// můžu udělat jenom od min do max
-	auto cpus = parser.add_option<std::string>("--physcpubind")
+	auto&& cpus = parser.add_option<std::string>("--physcpubind")
 		.set_argc(1)
-		.set_help_message("Run on given CPUs only.");
-	parser.add_alias("-C", "--physcpubind");
+		.set_help_message("Run on given CPUs only.")
+		.set_alias("-C")
+		.build();
 
-	auto membind = parser.add_option<std::string>("--membind")
+	auto&& membind = parser.add_option<std::string>("--membind")
 		.set_argc(1)
-		.set_help_message("Allocate memory from given nodes only.");
-	parser.add_alias("-m", "--membind");
+		.set_help_message("Allocate memory from given nodes only.")
+		.set_alias("-m")
+		.build();
 
-	auto preffered = parser.add_option<std::string>("--preferred")
+	auto&& preffered = parser.add_option<std::string>("--preferred")
 		.set_argc(1)
-		.set_help_message("Prefer memory allocations from given node.");
-	parser.add_alias("-p", "--preferred");
+		.set_help_message("Prefer memory allocations from given node.")
+		.set_alias("-p")
+		.build();
 
-	auto interleave = parser.add_option<std::string>("--interleave") // nemůžu udělat např.: --interleave=44,547,9999
+	auto&& interleave = parser.add_option<std::string>("--interleave") // nemůžu udělat např.: --interleave=44,547,9999
 		.set_argc(1)
-		.set_help_message("Interleave memory allocation across given nodes.");
-	parser.add_alias("-i", "--interleave");
+		.set_help_message("Interleave memory allocation across given nodes.")
+		.set_alias("-i")
+		.build();
 
 
+	auto&& command = parser.add_positional_argument<std::string>("command")
+        .mandatory()
+		.build();
 
 	CLIRequester req = parser.parse(args);
 
@@ -111,7 +113,7 @@ int main(int argc, char* argv[]) {
 		numa.set_numa_policy(cpu_run);
 	}
 
-	run_program_with_numa_policy(req, numa);
+	run_program_with_numa_policy(req.get_positional_arg(command), numa);
 
 	if (mem_nodes.empty() && mem_nodes_preferred.empty() && interleave_nodes.empty() && cpu_run.empty()) {
 		parser.get_help();

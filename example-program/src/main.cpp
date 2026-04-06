@@ -23,7 +23,8 @@ int main(int argc, char* argv[])
     //making a flag
     auto&& portability = parser.add_flag("--portability")
         .set_alias("-p")
-        .set_help_message("Use the portable output format.");
+        .set_help_message("Use the portable output format.")
+        .build();
 
     auto&& output = parser.add_option<std::string>("--output")
         .set_alias("-o")
@@ -33,22 +34,27 @@ int main(int argc, char* argv[])
 
     auto&& append = parser.add_flag("--append")
         .set_alias("-a")
-        .set_help_message("(Used together with -o.) Do not overwrite but append.");
+        .set_help_message("(Used together with -o.) Do not overwrite but append.")
+        .build();
 
     auto&& verbose = parser.add_flag("--verbose")
         .set_alias("-v")
-        .set_help_message("Give very verbose output about all the program knows about.");
+        .set_help_message("Give very verbose output about all the program knows about.")
+        .build();
 
     // GNU Standard Options
     auto&& help = parser.add_flag("--help")
-        .set_help_message("Print a usage message on standard output and exit successfully.");
+        .set_help_message("Print a usage message on standard output and exit successfully.")
+        .build();
 
     auto&& version = parser.add_flag("--version")
         .set_alias("-V")
-        .set_help_message("Print version information on standard output, then exit successfully.");
+        .set_help_message("Print version information on standard output, then exit successfully.")
+        .build();
 
-    auto&& time = parser.add_positional_argument<std::string>("time")
-        .mandatory();
+    auto&& time = parser.add_positional_argument("time")
+        .mandatory()
+        .build();
 
     parser.set_plain_arg_delimiter("--");
 

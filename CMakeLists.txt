@@ -5,3 +5,4 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_subdirectory(argument-parser)
 add_subdirectory(example-program)
+add_subdirectory(numactl)

@@ -37,18 +37,62 @@ class OptionBase : public AbstractOption {
 public:
 	OptionBase(const std::string& basename) : AbstractOption(basename) {}
 	
+	/**
+	 * @brief allows you to set an option as mandatory
+	 * 
+	 * @return Option<T>& technical, user shouldnt touch this
+	 */
 	Option<T>& mandatory() { return static_cast<Option<T>&>(*this); }
 
+
+	/**
+	 * @brief Give an alias to an option (short/long name)
+	 * 
+	 * @param alias the new name
+	 * @return Option<T>& technical, user shouldnt touch this
+	 */
 	Option<T>& set_alias(const std::string& alias) { return static_cast<Option<T>&>(*this); }
 
+	/**
+	 * @brief set number of arguments of an option
+	 * 
+	 * @param argc number of arguments
+	 * @return Option<T>& technical, user shouldnt touch this
+	 */
 	Option<T>& set_argc(int argc) {	return static_cast<Option<T>&>(*this); }
 
+	Option<T>& set_argc(int min_argc, int max_argc) { return static_cast<Option<T>&>(*this); }
+
+	/**
+	 * @brief Set the help message that will be displayed when help is invoked from CLIRequester
+	 * 
+	 * @param message the help message
+	 * @return Option<T>& technical, user shouldnt touch this
+	 */
 	Option<T>& set_help_message(const std::string& message) { return static_cast<Option<T>&>(*this); }
 
+	/**
+	 * @brief How your type should be parsed from the command line (from string)
+	 * 
+	 * @param f functor, parsing the type
+	 * @return Option<T>& technical, user shouldnt touch this
+	 */
 	Option<T>& set_parse_method(std::function<T(const std::string&)> f) { return static_cast<Option<T>&>(*this); }
 	
+	/**
+	 * @brief How this option argument should be validated
+	 * 
+	 * @param f functor, validating the argument
+	 * @return Option<T>& technical, user shouldnt touch this
+	 */
 	Option<T>& set_validation_method(std::function<bool(const T&)> f) {	return static_cast<Option<T>&>(*this); }
 
+	/**
+	 * @brief Set default value of an option
+	 * 
+	 * @param value the default
+	 * @return Option<T>& technical, user shouldnt touch this
+	 */
 	Option<T>& set_default(const T& value) { return static_cast<Option<T>&>(*this);}
 
 	Option<T>& build() { return static_cast<Option<T>&>(*this); }

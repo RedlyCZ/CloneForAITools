@@ -18,11 +18,11 @@ public:
 	CLIParser();
 
 	/**
-	 * @brief Adds option to the CLIParser, using dot notation enables user to set requirements
+	 * @brief Adds option to the CLIParser, using dot notation enables user to set requirements.
 	 * 
 	 * @tparam T option argument type
-	 * @param basename base name of the option
-	 * @return Option<T>& 
+	 * @param basename base name of the option, including the dash symbol if wanted
+	 * @return Option<T>& A key (pointer) which is after parsing usable to get the option value
 	 */
 	template<typename T> Option<T>& add_option(const std::string& basename) {
 		// NOTE : NECESSARY FOR CODE TO COMPILE
@@ -33,6 +33,13 @@ public:
 		return option_ref;
 	}
 
+	/**
+	 * @brief adds an positional argument, using dot notation enables user to set requirements
+	 * 
+	 * @tparam T 
+	 * @param arg_name 
+	 * @return PositionalArgument<T>& 
+	 */
 	template<typename T> PositionalArgument<T>& add_positional_argument(const std::string& arg_name) {
 		auto arg = std::make_unique<PositionalArgument<T>>(arg_name);
 		name_mapper_[arg_name] = options_.size();
@@ -45,7 +52,7 @@ public:
 	 * @brief add a argumentless option, usually called a flag
 	 * 
 	 * @param basename base name of the flag
-	 * @return Flag& 
+	 * @return Flag& A key (pointer) which is after parsing usable to get the flag value
 	 */
 	Flag& add_flag(const std::string& basename);
 

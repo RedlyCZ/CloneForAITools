@@ -29,8 +29,9 @@ Pro nastavení aliasu pak:
 Různé optiony se stejným jménem se nepřipouští, stejně jako option s prázdným jménem.
 
 Plain argumenty se nastavují obdobně jako options, ale připouští se **pouze typu string**.
-Lze u nich nastavit zda jsou *mandatory* a jaká je jejich *defaultní hodnota*.
+Lze u nich nastavit *help zpráva* zda jsou *mandatory* a jaká je jejich *defaultní hodnota*.
 `auto&& time = parser.add_positional_argument("time")  
+        .set_help_message("time is what clock measures")
         .mandatory()
         .build();`
 

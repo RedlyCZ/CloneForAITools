@@ -43,8 +43,6 @@ public:
 
 	Option<T>& set_argc(int argc) {	return static_cast<Option<T>&>(*this); }
 
-	Option<T>& set_argc(int min_argc, int max_argc) { return static_cast<Option<T>&>(*this); }
-
 	Option<T>& set_help_message(const std::string& message) { return static_cast<Option<T>&>(*this); }
 
 	Option<T>& set_parse_method(std::function<T(const std::string&)> f) { return static_cast<Option<T>&>(*this); }
@@ -59,7 +57,7 @@ protected:
 	friend class CLIParser;
 	friend class CLIRequester;
 
-	int min_argc_, max_argc_;
+	int argc_;
 
 	std::function<T(const std::string&)> parse_func_;
 	std::function<bool(const T&)> validation_func_;

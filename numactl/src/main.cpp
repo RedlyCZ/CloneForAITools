@@ -24,14 +24,14 @@ int main(int argc, char* argv[]) {
 	CLIParser parser;
 
 	auto&& hw = parser.add_flag("--hardware")
-					  .set_help_message("Print hardware configuration.")
-					  .set_alias("-H")
-					  .build();
+		.set_help_message("Print hardware configuration.")
+		.set_alias("-H")
+		.build();
 
 	auto&& show = parser.add_flag("--show")
-					  .set_help_message("Show current NUMA policy.")
-					  .set_alias("-S")
-					  .build();
+		.set_help_message("Show current NUMA policy.")
+		.set_alias("-S")
+		.build();
 
 	// můžu udělat jenom od min do max
 	auto&& cpus = parser.add_option<std::string>("--physcpubind")

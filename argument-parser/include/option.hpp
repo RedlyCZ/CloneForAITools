@@ -112,6 +112,8 @@ public:
 
 	Flag& set_help_message(const std::string& message) { return *this; }
 
+	Flag& build() { return *this; }
+
 private:
 	friend class CLIParser;
 	friend class CLIRequester;
@@ -128,6 +130,8 @@ public:
 	PositionalArgument<T>& mandatory() { return *this; }
 
 	PositionalArgument<T>& set_default(const T& value) { return *this; }
+
+	PositionalArgument<T>& build() { return *this; }
 
 private:
 	friend class CLIRequester;

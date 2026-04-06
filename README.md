@@ -48,7 +48,7 @@ int main(int argc, char* argv[]) {
     // Převod C-style argumentů na vektor stringů
     std::vector<std::string> args(argv + 1, argv + argc);
     
-    CLIParser parser(std::cout);
+    CLIParser parser;
 
     // Registrace jednoduchého flagu
     auto&& verbose = parser.add_flag("--verbose");
@@ -74,7 +74,7 @@ int main(int argc, char* argv[]) {
 
 int main(int argc, char* argv[]) {
     std::vector<std::string> args(argv + 1, argv + argc);
-    CLIParser parser(std::cout);
+    CLIParser parser;
 
     // Přidání povinného celočíselného option s min/max omezením
     auto&& port = parser.add_option<int>("--port")

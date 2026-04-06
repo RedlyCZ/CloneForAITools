@@ -204,6 +204,11 @@ public:
 	*/
 	Flag& set_help_message(const std::string& message) { return *this; }
 
+	/*
+	* @brief Build the flag
+	*
+	* @return Flag& - technical, user shouldnt touch this
+	*/
 	Flag& build() { return *this; }
 
 private:
@@ -219,10 +224,30 @@ class PositionalArgument final : public AbstractOption {
 public:
 	PositionalArgument(const std::string& arg_name) : AbstractOption(arg_name) {};
 
+	/*
+	* @brief Allow user to set positional argument as mandatory
+	* 
+	* @return PositionalArgument& - technical, user shouldnt touch this
+	*/
 	PositionalArgument& mandatory() { return *this; }
 
+	/*
+	* @brief Allow user to set default value
+	*
+	* @return PositionalArgument& - technical, user shouldnt touch this
+	*/
 	PositionalArgument& set_default(const std::string& value) { return *this; }
 
+	/*
+	* @brief Allow user to set custom help message
+	*/
+	PositionalArgument& set_help_message(const std::string& message) { return *this; }
+
+	/*
+	* @brief Build the positional argument instance
+	*
+	* @return Flag& - technical, user shouldnt touch this
+	*/
 	PositionalArgument& build() { return *this; }
 
 private:

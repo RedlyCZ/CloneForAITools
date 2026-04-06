@@ -59,7 +59,7 @@ int main(int argc, char* argv[]) {
 		.build();
 
 
-	auto&& command = parser.add_positional_argument<std::string>("command")
+	auto&& command = parser.add_positional_argument("command")
         .mandatory()
 		.build();
 

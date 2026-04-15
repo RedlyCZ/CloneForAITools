@@ -11,6 +11,9 @@
 class CLIParser;
 class CLIRequester;
 
+/**
+ * @brief Abstract base class representing a generic command-line option.
+ */
 class AbstractOption {
 public:
 	virtual ~AbstractOption() = default;
@@ -19,14 +22,25 @@ protected:
 	friend class CLIParser;
 	friend class CLIRequester;
 
+    /** @brief The raw name of the option provided by the user. */
 	std::string basename_;
+    /** @brief Flag indicating if the option is mandatory. */
 	bool mandatory_;
+    /** @brief The description printed when the user requests help. */
 	std::string help_message_;
-
+    /** @brief Alternative names for this option. */
 	std::set<std::string> aliases_;
 
+    /**
+     * @brief Constructs an AbstractOption.
+     * @param basename The primary name of the option.
+     */
 	AbstractOption(const std::string& basename) : basename_(basename), mandatory_(false) {}
 
+    /**
+     * @brief Process raw string arguments.
+     * @param arg The raw string argument.
+     */
 	virtual void process(const std::string& arg) = 0;
 };
 
@@ -93,7 +107,7 @@ public:
 	 */
 	Option<T>& set_default(const T& value) { return static_cast<Option<T>&>(*this);}
 
-	/*
+	/**
 	* @brief Build the option and verify all option properties
 	* 
 	* @return Option<T>& technical, user shouldnt touch this
@@ -124,7 +138,7 @@ class Option<int> final : public OptionBase<int> {
 public:
 	using OptionBase<int>::OptionBase;
 
-	/*
+	/**
 	* @brief Allow user to set minimum possible value of integer Option<int>
 	*
 	* @param int - minimum value
@@ -132,7 +146,7 @@ public:
 	*/
 	Option<int>& set_min_value(int val) { return *this; }
 
-	/*
+	/**
 	* @brief Allow user to set maximum possible value of integer Option<int>
 	* 
 	* @param int - maximum value
@@ -140,7 +154,7 @@ public:
 	*/
 	Option<int>& set_max_value(int val) { return *this; }
 
-	/*
+	/**
 	* @brief Build the option and verify all option properties
 	*
 	* @return Option<int>& technical, user shouldnt touch this
@@ -156,7 +170,7 @@ class Option<std::string> final : public OptionBase<std::string> {
 public:
 	using OptionBase<std::string>::OptionBase;
 
-	/*
+	/**
 	* @brief Allow user to set enum of accepted values
 	* 
 	* @param const std::set<std::string>& - set of accepted enums
@@ -164,7 +178,7 @@ public:
 	*/
 	Option<std::string>& set_enum_values(const std::set<std::string>& enums) { return *this; };
 
-	/*
+	/**
 	* @brief Build the option and verify all option properties
 	*
 	* @return Option<std::string>& technical, user shouldnt touch this
@@ -181,14 +195,14 @@ class Flag final : public AbstractOption {
 public:
 	Flag(const std::string& basename) : AbstractOption(basename) {}
 
-	/*
+	/**
 	* @brief Allow user to set flag as mandatory
 	* 
 	* @return Flag& technical, user shouldnt touch this 
 	*/
 	Flag& mandatory() { return *this; }
 
-	/*
+	/**
 	* @brief Allow user to set flag allias
 	*
 	* @param const std::string& - allias for flag
@@ -196,7 +210,7 @@ public:
 	*/
 	Flag& set_alias(const std::string& allias) { return *this; }
 
-	/*
+	/**
 	* @brief Allow user to set flag help message
 	*
 	* @param const std::string& - allias for flag
